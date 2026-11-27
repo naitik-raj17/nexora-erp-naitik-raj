@@ -4,6 +4,25 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.2.0] — M2 integrated build (Day 14)
+
+### Added — Day 14 (dashboard and reports)
+
+- Dashboard with live counts (pending approvals, open POs, low-stock items, goods received this week), the pending-approvals list with one-click Approve for Managers and Admins, the five lowest stock items and recent goods receipts (FR-13).
+- Low-stock report: active products whose total on hand across all warehouses is at or below their reorder level, most short first. A reorder level of 0 means "not tracked" (FR-14).
+- CSV export of stock levels, the PO list and the low-stock report, using the page's filters. Formula-like text is neutralised and exports are capped at 10,000 rows (FR-17).
+- Seed: 100 purchase orders in every status. Received ones go through the receipt service, so stock and the ledger stay consistent.
+- Tests: low-stock rules, dashboard counts, export filters and CSV encoding.
+
+### Added — Day 13 (goods receipts, audit log)
+
+- Goods receipts against approved POs, in full or in part, in one transaction that raises stock and sets the PO to Partially received or Received; the database blocks over-receipt (FR-12).
+- Audit log viewer for Admin and Manager (FR-15).
+
+### Added — Day 12 (purchase orders)
+
+- Purchase orders: create, edit and list with status and vendor filters (FR-10); submit, approve and reject with a reason, never approving your own PO (FR-11); cancel before anything is received (FR-16).
+
 ## [0.1.0] — M1 working prototype (Day 11)
 
 ### Added — Day 11 (stock)

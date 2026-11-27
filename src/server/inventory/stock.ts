@@ -130,13 +130,11 @@ export async function adjustStock(actor: Actor, input: unknown) {
 
 export type StockFilter = { q?: string; warehouseId?: string; page?: number };
 
-/** FR-07: on hand per product per warehouse. */
-export async function listStockLevels(
-  actor: Actor,
-  { q = '', warehouseId = '', page = 1 }: StockFilter,
-) {
-  requireRole(actor, ...ALL_ROLES);
-  const where: Prisma.StockLevelWhereInput = {
+/** FR-07 filters, shared with the CSV export. */
+export function stockWhere(f: StockFilter): Prisma.StockLevelWhereInput {
+  const q = f.q?.trim() ?? '';
+  const warehouseId = f.warehouseId;
+  return {
     ...(isUuid(warehouseId) ? { warehouseId } : {}),
     ...(q
       ? {
@@ -149,6 +147,13 @@ export async function listStockLevels(
         }
       : {}),
   };
+}
+
+/** FR-07: on hand per product per warehouse. */
+export async function listStockLevels(actor: Actor, f: StockFilter) {
+  requireRole(actor, ...ALL_ROLES);
+  const page = f.page ?? 1;
+  const where = stockWhere(f);
   const [rows, total] = await prisma.$transaction([
     prisma.stockLevel.findMany({
       where,

@@ -24,13 +24,11 @@ export type PoFilter = {
   page?: number;
 };
 
-/** FR-10: list with status and vendor filters; `q` matches the PO number (42 or PO-000042) or vendor name. */
-export async function listPurchaseOrders(actor: Actor, f: PoFilter = {}) {
-  requireRole(actor, ...ALL_ROLES);
-  const page = f.page ?? 1;
+/** FR-10 filters; `q` matches the PO number (42 or PO-000042) or vendor name. Shared with the CSV export. */
+export function poWhere(actor: Actor, f: PoFilter): Prisma.PurchaseOrderWhereInput {
   const q = f.q?.trim() ?? '';
   const num = /^(po-?)?0*(\d{1,9})$/i.exec(q)?.[2];
-  const where: Prisma.PurchaseOrderWhereInput = {
+  return {
     ...((PO_STATUSES as readonly string[]).includes(f.status ?? '')
       ? { status: f.status as PoStatus }
       : {}),
@@ -42,6 +40,13 @@ export async function listPurchaseOrders(actor: Actor, f: PoFilter = {}) {
         : { vendor: { name: { contains: q, mode: 'insensitive' as const } } }
       : {}),
   };
+}
+
+/** FR-10: list with status and vendor filters. */
+export async function listPurchaseOrders(actor: Actor, f: PoFilter = {}) {
+  requireRole(actor, ...ALL_ROLES);
+  const page = f.page ?? 1;
+  const where = poWhere(actor, f);
   const [rows, total] = await prisma.$transaction([
     prisma.purchaseOrder.findMany({
       where,

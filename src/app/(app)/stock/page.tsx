@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DataTable, RowLink } from '@/components/data-table';
+import { ExportButton } from '@/components/export-button';
 import { controlClass } from '@/components/form';
 import { PageHeader } from '@/components/page-header';
 import { Pagination } from '@/components/pagination';
@@ -42,6 +43,7 @@ export default async function StockPage({ searchParams }: Props) {
                 <Link href="/stock/adjust">Adjust stock</Link>
               </Button>
             )}
+            <ExportButton report="stock-levels" params={{ q, warehouseId }} />
           </>
         }
       />
