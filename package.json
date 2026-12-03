@@ -48,7 +48,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@prisma/client": "^6",
+    "@prisma/client": "^7",
     "bcryptjs": "^3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
