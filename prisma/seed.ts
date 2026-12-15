@@ -2,10 +2,11 @@
  * Demo data. Safe to re-run: existing rows are kept (upsert by unique key).
  * Demo accounts all use the password in DEMO_PASSWORD.
  */
-import { PrismaClient, type Role, type Unit } from '@prisma/client';
+import type { Role, Unit } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-
-const prisma = new PrismaClient();
+// The app's client, so the receipt service below shares this connection.
+import { prisma } from '@/lib/prisma';
+import { receiveGoods } from '@/server/procurement/receipts';
 
 export const DEMO_PASSWORD = 'Nexora@2026';
 
@@ -178,9 +179,15 @@ async function seedOpeningStock() {
   console.log(`opening stock rows: ${movements.length}`);
 }
 
-/** A handful of POs in each pre-receipt status (expanded to 100 with receipts on Day 14). */
+const PO_TARGET = 100;
+
+/**
+ * 100 POs across every status. Received ones go through the real receipt service,
+ * so stock, the ledger and the audit log stay consistent. Tops up an older, smaller seed.
+ */
 async function seedPurchaseOrders() {
-  if ((await prisma.purchaseOrder.count()) > 0) return;
+  const existing = await prisma.purchaseOrder.count();
+  if (existing >= PO_TARGET) return;
   const users = Object.fromEntries(
     (await prisma.user.findMany({ where: { email: { in: USERS.map((u) => u.email) } } })).map(
       (u) => [u.role, u],
@@ -201,15 +208,19 @@ async function seedPurchaseOrders() {
     'SUBMITTED',
     'APPROVED',
     'APPROVED',
-    'APPROVED',
+    'PARTIALLY_RECEIVED',
+    'RECEIVED',
+    'RECEIVED',
     'CANCELLED',
     'REJECTED',
   ] as const;
 
-  for (const [i, kind] of [...plan, ...plan].entries()) {
+  for (let i = existing; i < PO_TARGET; i++) {
+    const kind = plan[i % plan.length]!;
     const creator = i % 3 === 0 ? users.MANAGER! : users.STAFF!;
     const approver = creator.role === 'MANAGER' ? users.ADMIN! : users.MANAGER!;
-    const status = kind === 'REJECTED' ? 'DRAFT' : kind;
+    const receives = kind === 'PARTIALLY_RECEIVED' || kind === 'RECEIVED';
+    const status = kind === 'REJECTED' ? 'DRAFT' : receives ? 'APPROVED' : kind;
     const po = await prisma.purchaseOrder.create({
       data: {
         vendorId: vendors[i % vendors.length]!.id,
@@ -226,6 +237,7 @@ async function seedPurchaseOrders() {
           })),
         },
       },
+      include: { lines: true },
     });
     const log = (
       action: 'CREATED' | 'SUBMITTED' | 'APPROVED' | 'REJECTED' | 'CANCELLED',
@@ -237,12 +249,24 @@ async function seedPurchaseOrders() {
       });
     await log('CREATED', creator.id);
     if (kind !== 'DRAFT' && kind !== 'CANCELLED') await log('SUBMITTED', creator.id);
-    if (kind === 'APPROVED') await log('APPROVED', approver.id);
+    if (kind === 'APPROVED' || receives) await log('APPROVED', approver.id);
     if (kind === 'REJECTED')
       await log('REJECTED', approver.id, { reason: 'Please get a second quotation.' });
     if (kind === 'CANCELLED') await log('CANCELLED', creator.id);
+
+    if (receives) {
+      const receivedOn = new Date();
+      receivedOn.setDate(receivedOn.getDate() - (i % 14));
+      await receiveGoods(users.STAFF!, po.id, {
+        receivedOn: receivedOn.toISOString().slice(0, 10),
+        lines: po.lines.map((l) => ({
+          purchaseOrderLineId: l.id,
+          quantity: (kind === 'RECEIVED' ? l.quantity : l.quantity.div(2)).toString(),
+        })),
+      });
+    }
   }
-  console.log(`purchase orders: ${plan.length * 2}`);
+  console.log(`purchase orders: ${PO_TARGET - existing} added`);
 }
 
 async function main() {

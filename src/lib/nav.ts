@@ -31,6 +31,10 @@ export const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
+    title: 'Reports',
+    items: [{ href: '/reports/low-stock', label: 'Low-stock report', roles: ALL }],
+  },
+  {
     title: 'Admin',
     items: [
       { href: '/audit-log', label: 'Audit log', roles: ['ADMIN', 'MANAGER'] },

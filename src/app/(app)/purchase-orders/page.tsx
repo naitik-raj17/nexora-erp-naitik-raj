@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { PoStatus } from '@prisma/client';
 import { DataTable, RowLink } from '@/components/data-table';
+import { ExportButton } from '@/components/export-button';
 import { controlClass } from '@/components/form';
 import { PageHeader } from '@/components/page-header';
 import { Pagination } from '@/components/pagination';
@@ -38,9 +39,12 @@ export default async function PurchaseOrdersPage({ searchParams }: Props) {
       <PageHeader
         title="Purchase orders"
         actions={
-          <Button asChild>
-            <Link href="/purchase-orders/new">New purchase order</Link>
-          </Button>
+          <>
+            <Button asChild>
+              <Link href="/purchase-orders/new">New purchase order</Link>
+            </Button>
+            <ExportButton report="purchase-orders" params={filter} />
+          </>
         }
       />
       <SearchBox q={filter.q} placeholder="PO number or vendor">

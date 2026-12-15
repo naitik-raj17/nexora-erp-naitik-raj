@@ -63,6 +63,7 @@ export async function transitionPoAction(
   }
   revalidatePath('/purchase-orders');
   revalidatePath(`/purchase-orders/${id}`);
+  revalidatePath('/dashboard');
   return { success: DONE[transition] };
 }
 
