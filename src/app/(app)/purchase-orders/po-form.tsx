@@ -84,7 +84,7 @@ export function PoForm({
       <fieldset className="grid gap-2">
         <legend className="mb-2 text-sm font-medium">Lines</legend>
         <input type="hidden" name="lines" value={payload} />
-        <div className="hidden grid-cols-[1fr_8rem_8rem_8rem_auto] gap-2 text-xs text-muted-foreground sm:grid">
+        <div className="hidden grid-cols-[minmax(0,1fr)_8rem_8rem_8rem_auto] gap-2 text-xs text-muted-foreground lg:grid">
           <span>Product</span>
           <span>Quantity</span>
           <span>Unit price (₹)</span>
@@ -94,7 +94,7 @@ export function PoForm({
         {lines.map((l, i) => (
           <div
             key={l.key}
-            className="grid gap-2 sm:grid-cols-[1fr_8rem_8rem_8rem_auto] sm:items-center"
+            className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_8rem_8rem_8rem_auto] lg:items-center"
           >
             <select
               aria-label={`Line ${i + 1} product`}
