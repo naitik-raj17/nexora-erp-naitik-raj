@@ -29,6 +29,7 @@ It is the first module set of a larger ERP and is built during the Nexora Techno
 | [Week 1 development report](docs/reports/week-1-development-report.md)                                 | Development progress, Days 8 – 14                       |
 | [Proposal and system design (PDF)](docs/Nexora-ERP-Proposal-and-System-Design.pdf)                     | The submission document (Revision 1)                    |
 | [Proposal and system design (Markdown)](docs/proposal.md)                                              | Same content, readable on GitHub                        |
+| [API documentation](docs/api.md)                                                                       | HTTP endpoints, Server Actions, roles, errors           |
 | [Architecture](docs/architecture.md)                                                                   | Layers, request lifecycle, workflows, deployment        |
 | [Database design and ERD](docs/erd.md)                                                                 | 12 tables, constraints, design rules, concerns resolved |
 | [Architecture decision records](docs/adr/README.md)                                                    | Why one Next.js app, fixed roles, session cookies       |

@@ -164,5 +164,6 @@ The open defect (BUG-04) is operational, not in the code: the production databas
 | Week 1 development report    | `docs/reports/week-1-development-report.md` and PDF                            |
 | Testing report               | `docs/reports/testing-report.md` and PDF                                       |
 | Final report (this document) | `docs/reports/final-report.md` and PDF                                         |
+| API documentation            | `docs/api.md`                                                                  |
 | User manual                  | `docs/user-manual.md` and PDF                                                  |
 | Presentation                 | `docs/Nexora-ERP-Final-Presentation.pptx`                                      |

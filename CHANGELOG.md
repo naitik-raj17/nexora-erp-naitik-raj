@@ -11,6 +11,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Final project report (`docs/reports/final-report.md` and PDF).
 - User manual with screenshots of every screen, by role (`docs/user-manual.md` and PDF).
 - Final presentation (`docs/Nexora-ERP-Final-Presentation.pptx`).
+- API documentation (`docs/api.md`): HTTP endpoints, Server Actions, roles and errors.
 - PDF of the testing report.
 - README updated for the release; phase reviews completed.
 
