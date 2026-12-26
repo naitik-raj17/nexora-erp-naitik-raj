@@ -4,6 +4,16 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.0.0] — M4 final release (documentation phase)
+
+### Added
+
+- Final project report (`docs/reports/final-report.md` and PDF).
+- User manual with screenshots of every screen, by role (`docs/user-manual.md` and PDF).
+- Final presentation (`docs/Nexora-ERP-Final-Presentation.pptx`).
+- PDF of the testing report.
+- README updated for the release; phase reviews completed.
+
 ## [0.3.0] — M3 tested build (testing phase)
 
 ### Added

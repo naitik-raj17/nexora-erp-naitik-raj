@@ -8,7 +8,7 @@ A web application that runs the **procure-to-stock** cycle for a small business:
 
 It is the first module set of a larger ERP and is built during the Nexora Technologies 21-Day Fullstack Development Internship.
 
-> **Status: Day 5. Revised proposal (Revision 1) submitted for approval.** The first proposal (13 weeks, five modules) was not accepted. This revision fits Nexora's 21-day schedule and narrows the scope to an MVP. No application code is written until management approves the revision.
+> **Status: `v1.0.0` released.** All 14 Must and 3 Should requirements are built and tested (91 automated tests, 93.6% service-layer coverage). Live demo: **[nexora-erp-alpha-virid.vercel.app](https://nexora-erp-alpha-virid.vercel.app)**.
 
 |               |                                                                                                                         |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -20,16 +20,21 @@ It is the first module set of a larger ERP and is built during the Nexora Techno
 
 ## Documents
 
-| Document                                                                           | Contents                                                |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| [Proposal and system design (PDF)](docs/Nexora-ERP-Proposal-and-System-Design.pdf) | The submission document (Revision 1)                    |
-| [Proposal and system design (Markdown)](docs/proposal.md)                          | Same content, readable on GitHub                        |
-| [Architecture](docs/architecture.md)                                               | Layers, request lifecycle, workflows, deployment        |
-| [Database design and ERD](docs/erd.md)                                             | 12 tables, constraints, design rules, concerns resolved |
-| [Architecture decision records](docs/adr/README.md)                                | Why one Next.js app, fixed roles, session cookies       |
-| [Contributing guide](CONTRIBUTING.md)                                              | Setup, branching, commits, definition of done           |
-| [Changelog](CHANGELOG.md)                                                          | Release notes per milestone                             |
-| [Phase reviews](docs/retros.md)                                                    | One entry per Nexora phase                              |
+| Document                                                                                               | Contents                                                |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| [Final project report](docs/reports/final-report.md) ([PDF](docs/reports/Nexora-ERP-Final-Report.pdf)) | What was built, results, lessons, future work           |
+| [User manual](docs/user-manual.md) ([PDF](docs/Nexora-ERP-User-Manual.pdf))                            | How to use every screen, by role                        |
+| [Final presentation (PPTX)](docs/Nexora-ERP-Final-Presentation.pptx)                                   | 11-slide project presentation                           |
+| [Testing report](docs/reports/testing-report.md) ([PDF](docs/reports/Nexora-ERP-Testing-Report.pdf))   | Test cases per requirement, performance, defects        |
+| [Week 1 development report](docs/reports/week-1-development-report.md)                                 | Development progress, Days 8 – 14                       |
+| [Proposal and system design (PDF)](docs/Nexora-ERP-Proposal-and-System-Design.pdf)                     | The submission document (Revision 1)                    |
+| [Proposal and system design (Markdown)](docs/proposal.md)                                              | Same content, readable on GitHub                        |
+| [Architecture](docs/architecture.md)                                                                   | Layers, request lifecycle, workflows, deployment        |
+| [Database design and ERD](docs/erd.md)                                                                 | 12 tables, constraints, design rules, concerns resolved |
+| [Architecture decision records](docs/adr/README.md)                                                    | Why one Next.js app, fixed roles, session cookies       |
+| [Contributing guide](CONTRIBUTING.md)                                                                  | Setup, branching, commits, definition of done           |
+| [Changelog](CHANGELOG.md)                                                                              | Release notes per milestone                             |
+| [Phase reviews](docs/retros.md)                                                                        | One entry per Nexora phase                              |
 
 ## MVP at a glance
 
@@ -48,14 +53,14 @@ Out of scope for the 21 days: Finance, HR and payroll, requisitions, emails, PDF
 
 ![timeline](docs/images/timeline.png)
 
-| Phase             | Days  | Milestone and deliverable                                                          |
-| ----------------- | ----- | ---------------------------------------------------------------------------------- |
-| 1 · Onboarding    | 1–3   | Acknowledgement form ✓                                                             |
-| 2 · Proposal      | 4–7   | Proposal, Revision 1, approval                                                     |
-| 3 · Core features | 8–11  | **M1** working prototype `v0.1.0`: sign-in, roles, master data, stock              |
-| 4 · Integration   | 12–14 | **M2** integrated build `v0.2.0`: POs, approval, goods receipts → stock, dashboard |
-| 5 · Testing       | 15–18 | **M3** tested version `v0.3.0` and testing report                                  |
-| 6 · Documentation | 19–21 | **M4** final report, user manual, presentation, `v1.0.0`                           |
+| Phase             | Days  | Milestone and deliverable                                                            |
+| ----------------- | ----- | ------------------------------------------------------------------------------------ |
+| 1 · Onboarding    | 1–3   | Acknowledgement form ✓                                                               |
+| 2 · Proposal      | 4–7   | Proposal, Revision 1, approval ✓                                                     |
+| 3 · Core features | 8–11  | **M1** working prototype `v0.1.0`: sign-in, roles, master data, stock ✓              |
+| 4 · Integration   | 12–14 | **M2** integrated build `v0.2.0`: POs, approval, goods receipts → stock, dashboard ✓ |
+| 5 · Testing       | 15–18 | **M3** tested version `v0.3.0` and testing report ✓                                  |
+| 6 · Documentation | 19–21 | **M4** final report, user manual, presentation, `v1.0.0` ✓                           |
 
 The day-by-day plan is in [section 10 of the proposal](docs/proposal.md#103-day-by-day-implementation-plan).
 
@@ -73,7 +78,7 @@ pnpm db:migrate && pnpm db:seed
 pnpm dev                  # http://localhost:3000
 ```
 
-Other scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm db:studio`. `GET /api/health` reports app and database status.
+Other scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`, `pnpm db:studio`. `GET /api/health` reports app and database status.
 
 Demo accounts (password `Nexora@2026` for all three):
 
@@ -83,15 +88,15 @@ Demo accounts (password `Nexora@2026` for all three):
 | Manager | `manager@nexora.test` |
 | Staff   | `staff@nexora.test`   |
 
-`pnpm test` runs unit and integration tests against a separate `nexora_test` database (created on first run).
+`pnpm test` runs unit and integration tests against a separate `nexora_test` database (created on first run). `pnpm test:e2e` builds the app and runs the Playwright browser tests against a freshly seeded `nexora_e2e` database (run `pnpm exec playwright install chromium` once first).
 
 ## Repository structure
 
 ```
 ├── src/                 # Next.js app: app/, components/, server/ (service layer), lib/
 ├── prisma/              # schema.prisma, migrations, seed.ts
-├── tests/               # unit/ (Vitest) and e2e/ (Playwright)
-├── docs/                # proposal, architecture, ERD, ADRs, images; later the testing report, final report, user manual
+├── tests/               # unit/ and integration/ (Vitest), e2e/ (Playwright)
+├── docs/                # proposal, architecture, ERD, ADRs, reports, user manual, presentation, images
 ├── .github/             # CI, CodeQL, Dependabot, PR and issue templates
 ├── docker-compose.yml   # local PostgreSQL 17
 └── .env.example
