@@ -27,3 +27,8 @@ Thumbs.db
 # Next.js / TypeScript
 next-env.d.ts
 *.tsbuildinfo
+.vercel
+
+# Playwright
+playwright-report/
+test-results/

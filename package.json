@@ -1,6 +1,6 @@
 {
   "name": "nexora-erp",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Nexora ERP: procure-to-stock web application (purchase orders, approvals, goods receipts, inventory)",
   "packageManager": "pnpm@9.15.0",
@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:up": "docker compose up -d",
@@ -29,10 +30,12 @@
   "devDependencies": {
     "@commitlint/cli": "^19.6.1",
     "@commitlint/config-conventional": "^19.6.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "3.2.7",
     "eslint": "^9",
     "eslint-config-next": "^16",
     "husky": "^9.1.7",
