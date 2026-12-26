@@ -4,6 +4,21 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.3.0] — M3 tested build (testing phase)
+
+### Added
+
+- Playwright end-to-end suite (`pnpm test:e2e`): sign-in and role redirects, procure-to-stock with a partial receipt, over-receipt and over-issue blocked, 768 px layout and labelled controls, security headers. Runs against a freshly seeded `nexora_e2e` database and in CI.
+- Integration tests for categories, warehouses and vendors (FR-05, FR-06).
+- Coverage reporting with `@vitest/coverage-v8`: 93.6% of lines in `src/server`.
+- Testing report: `docs/reports/testing-report.md`.
+
+### Fixed
+
+- New PO form and dashboard no longer scroll sideways at 768 px (NFR-06).
+- Responses now send `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` headers.
+- Prisma transactions allow 20 s, so receipts and the seed do not time out against a cold Neon database.
+
 ## [0.2.0] — M2 integrated build (Day 14)
 
 ### Added — Day 14 (dashboard and reports)

@@ -36,3 +36,10 @@ test.describe('sign-in (FR-01, FR-02)', () => {
     expect(DEMO_PASSWORD).toBe('Nexora@2026');
   });
 });
+
+test('responses carry the basic security headers', async ({ request }) => {
+  const headers = (await request.get('/sign-in')).headers();
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['x-frame-options']).toBe('DENY');
+  expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+});
